@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#eee7d8">
-  <meta name="description" content="古芸瑄的個人介紹頁｜米白廢土風格">
+  <meta name="description" content="古芸瑄的個人介紹頁｜米白流星夜空風格">
   <title>古芸瑄｜WASTELAND ARCHIVE</title>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Share+Tech+Mono&display=swap');
@@ -26,6 +26,32 @@
         radial-gradient(ellipse at 15% 75%, rgba(145, 139, 105, .13), transparent 35%),
         repeating-linear-gradient(0deg, transparent 0 3px, rgba(95,75,48,.025) 4px);
       min-height: 100vh;
+    }
+    body > *:not(.meteor-sky):not(.grain) { position: relative; z-index: 1; }
+    .meteor-sky {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
+      background-image:
+        radial-gradient(1.5px 1.5px at 8% 18%, rgba(132,111,82,.55) 99%, transparent),
+        radial-gradient(1px 1px at 18% 42%, rgba(132,111,82,.48) 99%, transparent),
+        radial-gradient(2px 2px at 32% 12%, rgba(166,111,80,.42) 99%, transparent),
+        radial-gradient(1px 1px at 47% 30%, rgba(132,111,82,.5) 99%, transparent),
+        radial-gradient(1.5px 1.5px at 61% 16%, rgba(132,111,82,.45) 99%, transparent),
+        radial-gradient(1px 1px at 73% 38%, rgba(166,111,80,.5) 99%, transparent),
+        radial-gradient(2px 2px at 88% 22%, rgba(132,111,82,.48) 99%, transparent),
+        radial-gradient(1px 1px at 94% 58%, rgba(132,111,82,.4) 99%, transparent);
+    }
+    .meteor-sky::before, .meteor-sky::after {
+      content: ""; position: absolute; height: 1px; border-radius: 50%;
+      background: linear-gradient(90deg, transparent, rgba(166,111,80,.72), rgba(255,255,255,.9));
+      transform: rotate(-32deg); filter: drop-shadow(0 0 3px rgba(166,111,80,.25));
+      animation: shooting-star 8s ease-in-out infinite;
+    }
+    .meteor-sky::before { width: 125px; top: 19%; left: 62%; animation-delay: 1s; }
+    .meteor-sky::after { width: 85px; top: 43%; left: 19%; animation-delay: 4.5s; }
+    @keyframes shooting-star {
+      0%, 72%, 100% { opacity: 0; transform: translate(0,0) rotate(-32deg); }
+      76% { opacity: .85; }
+      84% { opacity: 0; transform: translate(-115px,72px) rotate(-32deg); }
     }
     body::before {
       content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 5;
@@ -71,9 +97,14 @@
       .stamp { right:8%; }
       .cards { grid-template-columns:1fr; }
     }
+    @media (prefers-reduced-motion: reduce) {
+      .meteor-sky::before, .meteor-sky::after { animation: none; opacity: .35; }
+      html { scroll-behavior: auto; }
+    }
   </style>
 </head>
 <body>
+  <div class="meteor-sky" aria-hidden="true"></div>
   <header class="topbar">
     <a class="brand" href="#">GYX // PERSONAL ARCHIVE</a>
     <span class="status">● SYSTEM ONLINE</span>
