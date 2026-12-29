@@ -86,7 +86,13 @@
     .tag { color:var(--rust); font-size:12px; margin-bottom:15px; }
     .card h3 { font-size:23px; margin:0 0 10px; }
     .card p { color:var(--muted); line-height:1.9; margin:0; font-size:14px; }
-    .quote { margin-top:20px; padding:25px 28px; border-left:3px solid var(--olive); background:rgba(133,131,106,.12); color:#655b49; line-height:1.9; }\n    /* Animista: SLIDE / slide-right */\n    .slide-right { display: inline-block; animation: slide-right 0.5s cubic-bezier(.25,.46,.45,.94) both; }\n    @keyframes slide-right {\n      0% { transform: translateX(0); }\n      100% { transform: translateX(100px); }\n    }
+    .quote { margin-top:20px; padding:25px 28px; border-left:3px solid var(--olive); background:rgba(133,131,106,.12); color:#655b49; line-height:1.9; }
+    /* Animista: SLIDE / slide-right */
+    .slide-right { display: inline-block; animation: slide-right 0.5s cubic-bezier(.25,.46,.45,.94) both; }
+    @keyframes slide-right {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(100px); }
+    }
     footer { border-top:1px solid var(--line); text-align:center; padding:28px 16px; color:#8a806e; font:11px 'Share Tech Mono'; letter-spacing:.14em; }
     @media (max-width:700px) {
       .topbar { padding:18px 7vw; }
